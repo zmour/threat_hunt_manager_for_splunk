@@ -1,0 +1,573 @@
+<dashboard version="2" theme="dark">
+    <label>Record</label>
+    <description>Write the hunt down: what you looked for, what you found, what comes next.</description>
+    <definition><![CDATA[
+{
+  "title": "Record",
+  "description": "Write the hunt down: what you looked for, what you found, what comes next.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/library_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/library",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/record_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/record",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/coverage_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/coverage",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_07": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/icons/app_plan.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_08": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Record\nWrite the hunt down: what you looked for, what you found, what comes next.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_09": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Result": {
+            "width": 330
+          },
+          "Hunt": {
+            "width": 220
+          },
+          "Hypothesis": {
+            "width": 460
+          },
+          "Evidence": {
+            "width": 360
+          },
+          "Follow-up": {
+            "width": 280
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "save"
+      },
+      "title": "Result of the form above",
+      "description": "Keep Dry run to check, then choose Apply and Submit",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    },
+    "viz_10": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Hunt": {
+            "width": 220
+          },
+          "Status": {
+            "rowBackgroundColors": "> table | seriesByName(\"Status\") | matchValue(bg_status)",
+            "rowColors": "> table | seriesByName(\"Status\") | matchValue(fg_status)"
+          },
+          "Outcome": {
+            "rowBackgroundColors": "> table | seriesByName(\"Outcome\") | matchValue(bg_outcome)",
+            "rowColors": "> table | seriesByName(\"Outcome\") | matchValue(fg_outcome)"
+          },
+          "Hypothesis": {
+            "width": 460
+          },
+          "Evidence": {
+            "width": 360
+          },
+          "Follow-up": {
+            "width": 280
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "list"
+      },
+      "title": "Hunts",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_status": [
+          {
+            "match": "Planned",
+            "value": "#3A414D"
+          },
+          {
+            "match": "Running",
+            "value": "#1E4A66"
+          },
+          {
+            "match": "Done",
+            "value": "#2C5E2B"
+          }
+        ],
+        "fg_status": [
+          {
+            "match": "Planned",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Running",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Done",
+            "value": "#FFFFFF"
+          }
+        ],
+        "bg_outcome": [
+          {
+            "match": "Threat found",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "Detection created",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Data missing",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Nothing found",
+            "value": "#3A414D"
+          }
+        ],
+        "fg_outcome": [
+          {
+            "match": "Threat found",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Detection created",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Data missing",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Nothing found",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "save": {
+      "type": "ds.search",
+      "name": "save",
+      "options": {
+        "query": "| makeresults\n| eval id=trim($p_id|s$), hypothesis=trim($p_hypothesis|s$), technique=trim($p_technique|s$), owner=trim($p_owner|s$), status=trim($p_status|s$), outcome=trim($p_outcome|s$), evidence=trim($p_evidence|s$), follow_up=trim($p_follow_up|s$)\n| foreach id hypothesis technique owner status outcome evidence follow_up\n    [ eval <<FIELD>>=if('<<FIELD>>'=\"-\",\"\",'<<FIELD>>') ]\n| eval technique=upper(technique)\n| lookup th_techniques technique OUTPUT name AS tname\n| lookup th_hunts _key AS id OUTPUT updated_by AS known\n| eval problem=case(id=\"\",\"Hunt is missing\",hypothesis=\"\",\"Write the hypothesis\",technique!=\"\" AND isnull(tname),\"Unknown ATT&CK technique: \".technique,status=\"Done\" AND outcome=\"\",\"Choose the outcome of a finished hunt\",(outcome=\"Threat found\" OR outcome=\"Detection created\") AND evidence=\"\",\"Write the evidence: search, ticket or detection name\"), updated=now(), updated_by=$env:user|s$, exists=if(isnull(known),\"New\",\"Replaces the line of \".known)\n| appendpipe\n    [ where isnull(problem) AND $p_mode|s$=\"apply\"\n    | eval k=id\n    | lookup th_hunts _key AS id OUTPUT started AS s0\n    | eval started=coalesce(s0,now())\n    | table k started id hypothesis technique owner status outcome evidence follow_up updated updated_by\n    | outputlookup append=true key_field=k th_hunts\n    | where false() ]\n| eval result=case(isnotnull(problem),\"Not saved: \".problem,$p_mode|s$=\"apply\",\"Saved\",true(),\"Dry run: nothing was written. Choose Apply, then Submit\")\n| table result exists id hypothesis technique owner status outcome evidence follow_up\n| rename result AS \"Result\", exists AS \"Exists\", id AS \"Hunt\", hypothesis AS \"Hypothesis\", technique AS \"ATT&CK\", owner AS \"Owner\", status AS \"Status\", outcome AS \"Outcome\", evidence AS \"Evidence\", follow_up AS \"Follow-up\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "list": {
+      "type": "ds.search",
+      "name": "list",
+      "options": {
+        "query": "| inputlookup th_hunts\n| sort 0 - updated\n| table id status outcome hypothesis technique owner evidence follow_up\n| rename id AS \"Hunt\", status AS \"Status\", outcome AS \"Outcome\", hypothesis AS \"Hypothesis\", technique AS \"ATT&CK\", owner AS \"Owner\", evidence AS \"Evidence\", follow_up AS \"Follow-up\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    }
+  },
+  "inputs": {
+    "in_id": {
+      "type": "input.text",
+      "title": "Hunt",
+      "options": {
+        "token": "p_id",
+        "defaultValue": "-"
+      }
+    },
+    "in_hypothesis": {
+      "type": "input.text",
+      "title": "Hypothesis",
+      "options": {
+        "token": "p_hypothesis",
+        "defaultValue": "-"
+      }
+    },
+    "in_technique": {
+      "type": "input.text",
+      "title": "ATT&CK technique",
+      "options": {
+        "token": "p_technique",
+        "defaultValue": "-"
+      }
+    },
+    "in_owner": {
+      "type": "input.text",
+      "title": "Owner",
+      "options": {
+        "token": "p_owner",
+        "defaultValue": "-"
+      }
+    },
+    "in_status": {
+      "type": "input.dropdown",
+      "title": "Status",
+      "options": {
+        "token": "p_status",
+        "defaultValue": "Planned",
+        "items": [
+          {
+            "label": "Planned",
+            "value": "Planned"
+          },
+          {
+            "label": "Running",
+            "value": "Running"
+          },
+          {
+            "label": "Done",
+            "value": "Done"
+          }
+        ]
+      }
+    },
+    "in_outcome": {
+      "type": "input.dropdown",
+      "title": "Outcome",
+      "options": {
+        "token": "p_outcome",
+        "defaultValue": "-",
+        "items": [
+          {
+            "label": "No result yet",
+            "value": "-"
+          },
+          {
+            "label": "Nothing found",
+            "value": "Nothing found"
+          },
+          {
+            "label": "Threat found",
+            "value": "Threat found"
+          },
+          {
+            "label": "Detection created",
+            "value": "Detection created"
+          },
+          {
+            "label": "Data missing",
+            "value": "Data missing"
+          }
+        ]
+      }
+    },
+    "in_evidence": {
+      "type": "input.text",
+      "title": "Evidence",
+      "options": {
+        "token": "p_evidence",
+        "defaultValue": "-"
+      }
+    },
+    "in_follow_up": {
+      "type": "input.text",
+      "title": "Follow-up",
+      "options": {
+        "token": "p_follow_up",
+        "defaultValue": "-"
+      }
+    },
+    "in_mode": {
+      "type": "input.dropdown",
+      "title": "Mode",
+      "options": {
+        "token": "p_mode",
+        "defaultValue": "dry",
+        "items": [
+          {
+            "label": "Dry run",
+            "value": "dry"
+          },
+          {
+            "label": "Apply",
+            "value": "apply"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "p_id": {
+          "value": "-"
+        },
+        "p_hypothesis": {
+          "value": "-"
+        },
+        "p_technique": {
+          "value": "-"
+        },
+        "p_owner": {
+          "value": "-"
+        },
+        "p_status": {
+          "value": "Planned"
+        },
+        "p_outcome": {
+          "value": "-"
+        },
+        "p_evidence": {
+          "value": "-"
+        },
+        "p_follow_up": {
+          "value": "-"
+        },
+        "p_mode": {
+          "value": "dry"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 844,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false,
+      "submitButton": true,
+      "submitOnDashboardLoad": true
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 130,
+          "y": 14,
+          "w": 143,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 281,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 399,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 533,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 190
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 370,
+          "w": 1400,
+          "h": 440
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_id",
+      "in_hypothesis",
+      "in_technique",
+      "in_owner",
+      "in_status",
+      "in_outcome",
+      "in_evidence",
+      "in_follow_up",
+      "in_mode"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

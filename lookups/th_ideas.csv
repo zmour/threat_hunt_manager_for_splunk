@@ -1,0 +1,59 @@
+name,technique,data_model,hypothesis,spl
+Rare parent of PowerShell,T1059.001,Endpoint,An attacker starts PowerShell from an unusual program.,"| tstats summariesonly=false count dc(Processes.dest) as hosts from datamodel=Endpoint.Processes where Processes.process_name=""powershell.exe"" by Processes.parent_process_name
+| sort 50 count"
+Encoded command lines,T1027,Endpoint,Long or encoded command lines hide a payload.,"| tstats summariesonly=false count from datamodel=Endpoint.Processes where Processes.process=""*-enc*"" by Processes.dest Processes.user Processes.process
+| sort 50 - count"
+LSASS read by a new tool,T1003.001,Endpoint,Someone dumps credentials with a tool never seen before.,"| tstats summariesonly=false count dc(Processes.dest) as hosts min(_time) as first from datamodel=Endpoint.Processes where Processes.process=""*lsass*"" by Processes.process_name
+| sort 50 - first"
+New scheduled tasks,T1053.005,Endpoint,A scheduled task gives persistence.,"| tstats summariesonly=false count from datamodel=Endpoint.Processes where Processes.process_name=""schtasks.exe"" Processes.process=""*/create*"" by Processes.dest Processes.user Processes.process
+| sort 50 count"
+Services created from a user folder,T1543.003,Endpoint,A service starts a program from a folder that users can write.,"| tstats summariesonly=false count from datamodel=Endpoint.Services where Services.service_path=""*\\Users\\*"" by Services.dest Services.service_name Services.service_path"
+Office starts a program,T1566.001,Endpoint,A document opened by a user starts a shell.,"| tstats summariesonly=false count from datamodel=Endpoint.Processes where (Processes.parent_process_name=""winword.exe"" OR Processes.parent_process_name=""excel.exe"" OR Processes.parent_process_name=""outlook.exe"") by Processes.dest Processes.user Processes.process_name
+| sort 50 count"
+Archive before a leak,T1560.001,Endpoint,Data is compressed before it leaves.,"| tstats summariesonly=false count from datamodel=Endpoint.Processes where (Processes.process_name=""rar.exe"" OR Processes.process_name=""7z.exe"") by Processes.dest Processes.user Processes.process"
+Deleted shadow copies,T1490,Endpoint,Ransomware removes the backups first.,"| tstats summariesonly=false count from datamodel=Endpoint.Processes where (Processes.process=""*delete shadows*"" OR Processes.process=""*shadowcopy*delete*"") by Processes.dest Processes.user Processes.process"
+"One address, many accounts",T1110.003,Authentication,Password spraying: one source tries many accounts.,"| tstats summariesonly=false count dc(Authentication.user) as users from datamodel=Authentication where Authentication.action=""failure"" by Authentication.src
+| where users>10
+| sort 50 - users"
+First logon to a server,T1021,Authentication,An account reaches a server for the first time.,"| tstats summariesonly=false min(_time) as first from datamodel=Authentication where Authentication.action=""success"" by Authentication.user Authentication.dest
+| where first>relative_time(now(),""-1d"")
+| sort 100 - first"
+Dormant accounts that wake up,T1078,Authentication,An old account is used again.,"| tstats summariesonly=false count from datamodel=Authentication where Authentication.action=""success"" by Authentication.user _time span=1d
+| stats min(_time) as first max(_time) as last dc(_time) as days by Authentication.user
+| where days<=2
+| sort 50 - last"
+Logon from many countries,T1078.004,Authentication,A stolen session is used from another country.,"| tstats summariesonly=false count from datamodel=Authentication where Authentication.action=""success"" by Authentication.user Authentication.src
+| iplocation Authentication.src
+| stats dc(Country) as countries values(Country) as list by Authentication.user
+| where countries>2
+| sort 50 - countries"
+New members of admin groups,T1098,Change,An attacker adds an account to a powerful group.,"| tstats summariesonly=false count from datamodel=Change where All_Changes.object=""*admin*"" by All_Changes.user All_Changes.object All_Changes.action
+| sort 50 - count"
+Accounts created then deleted,T1136,Change,"A short-lived account does the work, then disappears.","| tstats summariesonly=false dc(All_Changes.action) as steps min(_time) as first max(_time) as last from datamodel=Change where All_Changes.object_category=""user"" (All_Changes.action=""created"" OR All_Changes.action=""deleted"") by All_Changes.object
+| where steps=2 AND last-first<86400"
+Logs turned off,T1685.002,Change,The attacker stops the audit trail.,"| tstats summariesonly=false count from datamodel=Change where (All_Changes.command=""StopLogging"" OR All_Changes.command=""DeleteTrail"" OR All_Changes.command=""PutEventSelectors"") by All_Changes.user All_Changes.command All_Changes.dest"
+Rare DNS domains,T1071.004,Network_Resolution,A malware talks to a domain that nobody else uses.,"| tstats summariesonly=false count dc(DNS.src) as hosts from datamodel=Network_Resolution.DNS by DNS.query
+| where hosts=1 AND count>50
+| sort 50 - count"
+Very long DNS names,T1048.003,Network_Resolution,Data leaves inside DNS names.,"| tstats summariesonly=false count from datamodel=Network_Resolution.DNS by DNS.query DNS.src
+| eval size=len('DNS.query')
+| where size>80
+| sort 50 - size"
+Regular calls to one address,T1071.001,Network_Traffic,A beacon calls home at a fixed pace.,"| tstats summariesonly=false count from datamodel=Network_Traffic.All_Traffic by All_Traffic.src All_Traffic.dest _time span=1h
+| stats dc(_time) as hours avg(count) as mean stdev(count) as spread by All_Traffic.src All_Traffic.dest
+| where hours>20 AND spread<mean*0.1
+| sort 50 - hours"
+Large uploads,T1041,Network_Traffic,A host sends much more than it receives.,"| tstats summariesonly=false sum(All_Traffic.bytes_out) as out sum(All_Traffic.bytes_in) as in from datamodel=Network_Traffic.All_Traffic by All_Traffic.src All_Traffic.dest
+| where out>100000000 AND out>5*in
+| sort 50 - out"
+Remote desktop between workstations,T1021.001,Network_Traffic,Lateral movement with remote desktop.,"| tstats summariesonly=false count from datamodel=Network_Traffic.All_Traffic where All_Traffic.dest_port=3389 by All_Traffic.src All_Traffic.dest
+| sort 50 count"
+Web shells,T1505.003,Web,One address calls one rare page on a server.,"| tstats summariesonly=false count dc(Web.src) as sources from datamodel=Web where Web.http_method=""POST"" by Web.dest Web.uri_path
+| where sources=1 AND count>10
+| sort 50 - count"
+Rare user agents,T1071.001,Web,A tool leaves its own user agent.,"| tstats summariesonly=false count dc(Web.src) as sources from datamodel=Web by Web.http_user_agent
+| where sources=1
+| sort 50 - count"
+New mail forwarding,T1114.003,Change,An attacker forwards the mail of a victim.,"| tstats summariesonly=false count from datamodel=Change where (All_Changes.command=""New-InboxRule"" OR All_Changes.command=""Set-Mailbox"") by All_Changes.user All_Changes.command All_Changes.object
+| sort 50 count"
+Consent given to an application,T1528,Change,A user gives a malicious application access to the mail.,"| tstats summariesonly=false count from datamodel=Change where All_Changes.command=""Consent to application*"" by All_Changes.user All_Changes.object"

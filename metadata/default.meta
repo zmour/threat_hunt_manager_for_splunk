@@ -1,0 +1,13 @@
+[]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = none
+
+[visualizations/scene3d]
+export = system
+
+[collections]
+access = read : [ * ], write : [ admin, sc_admin, power ]
+
+[transforms]
+access = read : [ * ], write : [ admin, sc_admin, power ]
+export = none

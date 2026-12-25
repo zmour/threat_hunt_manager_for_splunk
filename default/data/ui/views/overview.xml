@@ -1,0 +1,1155 @@
+<dashboard version="2" theme="dark">
+    <label>Hunts</label>
+    <description>From a hypothesis to a result: each hunt linked to what it produced.</description>
+    <definition><![CDATA[
+{
+  "title": "Hunts",
+  "description": "From a hypothesis to a result: each hunt linked to what it produced.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/overview_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/library_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/library",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/record_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/record",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/coverage_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/coverage",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_07": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/icons/app_target.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_08": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Hunts\nFrom a hypothesis to a result: each hunt linked to what it produced.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_09": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_10": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/icons/target.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_11": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Hunts",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_12": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#7C3AED",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#7C3AED",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_hunts"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_13": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_14": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/icons/check.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_15": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Done",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_16": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#7C3AED",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#7C3AED",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_done"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_17": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_18": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/icons/alert.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_19": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Threats found",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_20": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#7C3AED",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#7C3AED",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_found"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_21": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_22": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/icons/bolt.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_23": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Detections created",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_24": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#7C3AED",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#7C3AED",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_detections"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_25": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_26": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/icons/layers.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_27": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Data gaps",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_28": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#7C3AED",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#7C3AED",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_gaps"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ]
+      }
+    },
+    "viz_29": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_30": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/icons/shield.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_31": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Techniques hunted",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_32": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#7C3AED",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#7C3AED",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_techniques"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_33": {
+      "type": "threat_hunt_manager_for_splunk.scene3d",
+      "options": {
+        "backgroundColor": "#171A20"
+      },
+      "dataSources": {
+        "primary": "scene"
+      },
+      "title": "Hunting map",
+      "description": "First circle: tactics. Second circle: hunts. Click a hunt",
+      "eventHandlers": [
+        {
+          "type": "drilldown.setToken",
+          "options": {
+            "tokens": [
+              {
+                "token": "node",
+                "key": "value"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "viz_34": {
+      "type": "splunk.pie",
+      "options": {
+        "backgroundColor": "#171A20",
+        "showDonutHole": true,
+        "labelDisplay": "valuesAndPercentage",
+        "seriesColorsByField": {
+          "Threat found": "#DC4E41",
+          "Detection created": "#53A051",
+          "Data missing": "#F8BE34",
+          "Nothing found": "#64748B"
+        }
+      },
+      "dataSources": {
+        "primary": "pie"
+      },
+      "title": "Outcome"
+    },
+    "viz_35": {
+      "type": "splunk.bar",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#7C3AED"
+        ],
+        "dataValuesDisplay": "all"
+      },
+      "dataSources": {
+        "primary": "tactics"
+      },
+      "title": "Hunts by tactic"
+    },
+    "viz_36": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Hunt": {
+            "width": 220
+          },
+          "Status": {
+            "rowBackgroundColors": "> table | seriesByName(\"Status\") | matchValue(bg_status)",
+            "rowColors": "> table | seriesByName(\"Status\") | matchValue(fg_status)"
+          },
+          "Outcome": {
+            "rowBackgroundColors": "> table | seriesByName(\"Outcome\") | matchValue(bg_outcome)",
+            "rowColors": "> table | seriesByName(\"Outcome\") | matchValue(fg_outcome)"
+          },
+          "Hypothesis": {
+            "width": 460
+          },
+          "Evidence": {
+            "width": 360
+          },
+          "Follow-up": {
+            "width": 280
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "list"
+      },
+      "title": "Hunt log",
+      "description": "Selected: $node$",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_status": [
+          {
+            "match": "Planned",
+            "value": "#3A414D"
+          },
+          {
+            "match": "Running",
+            "value": "#1E4A66"
+          },
+          {
+            "match": "Done",
+            "value": "#2C5E2B"
+          }
+        ],
+        "fg_status": [
+          {
+            "match": "Planned",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Running",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Done",
+            "value": "#FFFFFF"
+          }
+        ],
+        "bg_outcome": [
+          {
+            "match": "Threat found",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "Detection created",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Data missing",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Nothing found",
+            "value": "#3A414D"
+          }
+        ],
+        "fg_outcome": [
+          {
+            "match": "Threat found",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Detection created",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Data missing",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Nothing found",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "history": {
+      "type": "ds.search",
+      "name": "history",
+      "options": {
+        "query": "| inputlookup th_history\n| sort 0 day\n| tail 60",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "k_hunts": {
+      "type": "ds.chain",
+      "name": "k_hunts",
+      "options": {
+        "extend": "history",
+        "query": "| table day hunts\n| rename hunts AS value"
+      }
+    },
+    "k_done": {
+      "type": "ds.chain",
+      "name": "k_done",
+      "options": {
+        "extend": "history",
+        "query": "| table day done\n| rename done AS value"
+      }
+    },
+    "k_found": {
+      "type": "ds.chain",
+      "name": "k_found",
+      "options": {
+        "extend": "history",
+        "query": "| table day found\n| rename found AS value"
+      }
+    },
+    "k_detections": {
+      "type": "ds.chain",
+      "name": "k_detections",
+      "options": {
+        "extend": "history",
+        "query": "| table day detections\n| rename detections AS value"
+      }
+    },
+    "k_gaps": {
+      "type": "ds.chain",
+      "name": "k_gaps",
+      "options": {
+        "extend": "history",
+        "query": "| table day gaps\n| rename gaps AS value"
+      }
+    },
+    "k_techniques": {
+      "type": "ds.chain",
+      "name": "k_techniques",
+      "options": {
+        "extend": "history",
+        "query": "| table day techniques\n| rename techniques AS value"
+      }
+    },
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "| `th_hunts`\n| sort 0 - started",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "scene": {
+      "type": "ds.chain",
+      "name": "scene",
+      "options": {
+        "extend": "base",
+        "query": "| head 40\n| eval flag=case(outcome=\"Threat found\",2,outcome=\"Data missing\" OR status!=\"Done\",1,true(),0), a=\"Hunting program\"\n| appendpipe\n    [ stats max(flag) as flag count as n by a tactic\n    | eval source=a, target=tactic, tier=1, kind=\"Tactic\", note=n.\" hunts\" ]\n| eval source=coalesce(source,tactic), target=coalesce(target,id), tier=coalesce(tier,2), kind=coalesce(kind,\"Hunt\"), note=coalesce(note,technique.\", \".status.\", \".coalesce(outcome,\"no result yet\"))\n| table source target tier flag kind note"
+      }
+    },
+    "pie": {
+      "type": "ds.chain",
+      "name": "pie",
+      "options": {
+        "extend": "base",
+        "query": "| where status=\"Done\"\n| stats count by outcome\n| table outcome count"
+      }
+    },
+    "tactics": {
+      "type": "ds.chain",
+      "name": "tactics",
+      "options": {
+        "extend": "base",
+        "query": "| stats count as hunts by tactic\n| sort 10 - hunts\n| table tactic hunts"
+      }
+    },
+    "list": {
+      "type": "ds.chain",
+      "name": "list",
+      "options": {
+        "extend": "base",
+        "query": "| where $node|s$=\"*\" OR id=$node|s$ OR tactic=$node|s$\n| eval started=strftime(started,\"%Y-%m-%d\")\n| table id status outcome hypothesis technique owner evidence follow_up started\n| rename id AS \"Hunt\", status AS \"Status\", outcome AS \"Outcome\", hypothesis AS \"Hypothesis\", technique AS \"ATT&CK\", owner AS \"Owner\", evidence AS \"Evidence\", follow_up AS \"Follow-up\", started AS \"Started\""
+      }
+    }
+  },
+  "inputs": {},
+  "defaults": {
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1306,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 130,
+          "y": 14,
+          "w": 143,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 281,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 399,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 533,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 32,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 58,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 26,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 255,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 267,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 293,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 261,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_17",
+        "type": "block",
+        "position": {
+          "x": 490,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_18",
+        "type": "block",
+        "position": {
+          "x": 502,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_19",
+        "type": "block",
+        "position": {
+          "x": 528,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_20",
+        "type": "block",
+        "position": {
+          "x": 496,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_21",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_22",
+        "type": "block",
+        "position": {
+          "x": 737,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_23",
+        "type": "block",
+        "position": {
+          "x": 763,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_24",
+        "type": "block",
+        "position": {
+          "x": 731,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_25",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_26",
+        "type": "block",
+        "position": {
+          "x": 972,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_27",
+        "type": "block",
+        "position": {
+          "x": 998,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_28",
+        "type": "block",
+        "position": {
+          "x": 966,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_29",
+        "type": "block",
+        "position": {
+          "x": 1195,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_30",
+        "type": "block",
+        "position": {
+          "x": 1207,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_31",
+        "type": "block",
+        "position": {
+          "x": 1233,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_32",
+        "type": "block",
+        "position": {
+          "x": 1201,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_33",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 298,
+          "w": 930,
+          "h": 520
+        }
+      },
+      {
+        "item": "viz_34",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 298,
+          "w": 460,
+          "h": 252
+        }
+      },
+      {
+        "item": "viz_35",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 560,
+          "w": 460,
+          "h": 258
+        }
+      },
+      {
+        "item": "viz_36",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 832,
+          "w": 1400,
+          "h": 440
+        }
+      }
+    ],
+    "globalInputs": []
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

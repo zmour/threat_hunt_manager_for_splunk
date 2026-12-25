@@ -1,0 +1,30 @@
+{
+  "showTitleAndDescription": true,
+  "includeInToolbar": true,
+  "includeInVizSwitcher": true,
+  "showDrilldown": true,
+  "canSetTokens": [
+    "name",
+    "value",
+    "row.node.value"
+  ],
+  "hasEventHandlers": true,
+  "config": {
+    "name": "Blast (3D)",
+    "description": "Hunting map. Fields: source, target, tier, flag, kind, note",
+    "category": "Custom",
+    "icon": null,
+    "dataContract": {
+      "requiredDataSources": [
+        "primary"
+      ],
+      "optionalDataSources": []
+    },
+    "size": {
+      "initialWidth": 930,
+      "initialHeight": 500
+    },
+    "optionsSchema": {},
+    "editorConfig": []
+  }
+}

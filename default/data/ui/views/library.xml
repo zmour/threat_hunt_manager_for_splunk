@@ -1,0 +1,519 @@
+<dashboard version="2" theme="dark">
+    <label>Hypotheses</label>
+    <description>24 ready hypotheses. Pick one: its search runs on your data, through the CIM data models.</description>
+    <definition><![CDATA[
+{
+  "title": "Hypotheses",
+  "description": "24 ready hypotheses. Pick one: its search runs on your data, through the CIM data models.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/library_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/library",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/record_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/record",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/coverage_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/coverage",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/threat_hunt_manager_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_07": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/threat_hunt_manager_for_splunk/icons/app_book.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_08": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Hypotheses\n24 ready hypotheses. Pick one: its search runs on your data, through the CIM data models.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_09": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "count": 20
+      },
+      "dataSources": {
+        "primary": "run"
+      },
+      "title": "Result"
+    },
+    "viz_10": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Search": {
+            "width": 1330
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "text"
+      },
+      "title": "Search used",
+      "description": "Copy it to go further",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    },
+    "viz_11": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Name": {
+            "width": 260
+          },
+          "Hypothesis": {
+            "width": 460
+          },
+          "Hunted": {
+            "rowBackgroundColors": "> table | seriesByName(\"Hunted\") | matchValue(bg_hunted)",
+            "rowColors": "> table | seriesByName(\"Hunted\") | matchValue(fg_hunted)"
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "ideas"
+      },
+      "title": "All hypotheses",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_hunted": [
+          {
+            "match": "Yes",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Not yet",
+            "value": "#7A5F1C"
+          }
+        ],
+        "fg_hunted": [
+          {
+            "match": "Yes",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Not yet",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "run": {
+      "type": "ds.search",
+      "name": "run",
+      "options": {
+        "query": "$spl$",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "text": {
+      "type": "ds.search",
+      "name": "text",
+      "options": {
+        "query": "| makeresults\n| eval spl=$spl|s$\n| table spl\n| rename spl AS \"Search\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "ideas": {
+      "type": "ds.search",
+      "name": "ideas",
+      "options": {
+        "query": "| inputlookup th_ideas\n| lookup th_hunts technique OUTPUT id AS done\n| eval hunted=if(isnull(done),\"Not yet\",\"Yes\")\n| table name hypothesis technique data_model hunted\n| rename name AS \"Name\", hypothesis AS \"Hypothesis\", technique AS \"ATT&CK\", data_model AS \"Data model\", hunted AS \"Hunted\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    }
+  },
+  "inputs": {
+    "in_idea": {
+      "type": "input.dropdown",
+      "title": "Hypothesis",
+      "options": {
+        "token": "spl",
+        "defaultValue": "| tstats summariesonly=false count dc(Processes.dest) as hosts from datamodel=Endpoint.Processes where Processes.process_name=\"powershell.exe\" by Processes.parent_process_name\n| sort 50 count",
+        "items": [
+          {
+            "label": "Rare parent of PowerShell",
+            "value": "| tstats summariesonly=false count dc(Processes.dest) as hosts from datamodel=Endpoint.Processes where Processes.process_name=\"powershell.exe\" by Processes.parent_process_name\n| sort 50 count"
+          },
+          {
+            "label": "Encoded command lines",
+            "value": "| tstats summariesonly=false count from datamodel=Endpoint.Processes where Processes.process=\"*-enc*\" by Processes.dest Processes.user Processes.process\n| sort 50 - count"
+          },
+          {
+            "label": "LSASS read by a new tool",
+            "value": "| tstats summariesonly=false count dc(Processes.dest) as hosts min(_time) as first from datamodel=Endpoint.Processes where Processes.process=\"*lsass*\" by Processes.process_name\n| sort 50 - first"
+          },
+          {
+            "label": "New scheduled tasks",
+            "value": "| tstats summariesonly=false count from datamodel=Endpoint.Processes where Processes.process_name=\"schtasks.exe\" Processes.process=\"*/create*\" by Processes.dest Processes.user Processes.process\n| sort 50 count"
+          },
+          {
+            "label": "Services created from a user folder",
+            "value": "| tstats summariesonly=false count from datamodel=Endpoint.Services where Services.service_path=\"*\\\\Users\\\\*\" by Services.dest Services.service_name Services.service_path"
+          },
+          {
+            "label": "Office starts a program",
+            "value": "| tstats summariesonly=false count from datamodel=Endpoint.Processes where (Processes.parent_process_name=\"winword.exe\" OR Processes.parent_process_name=\"excel.exe\" OR Processes.parent_process_name=\"outlook.exe\") by Processes.dest Processes.user Processes.process_name\n| sort 50 count"
+          },
+          {
+            "label": "Archive before a leak",
+            "value": "| tstats summariesonly=false count from datamodel=Endpoint.Processes where (Processes.process_name=\"rar.exe\" OR Processes.process_name=\"7z.exe\") by Processes.dest Processes.user Processes.process"
+          },
+          {
+            "label": "Deleted shadow copies",
+            "value": "| tstats summariesonly=false count from datamodel=Endpoint.Processes where (Processes.process=\"*delete shadows*\" OR Processes.process=\"*shadowcopy*delete*\") by Processes.dest Processes.user Processes.process"
+          },
+          {
+            "label": "One address, many accounts",
+            "value": "| tstats summariesonly=false count dc(Authentication.user) as users from datamodel=Authentication where Authentication.action=\"failure\" by Authentication.src\n| where users>10\n| sort 50 - users"
+          },
+          {
+            "label": "First logon to a server",
+            "value": "| tstats summariesonly=false min(_time) as first from datamodel=Authentication where Authentication.action=\"success\" by Authentication.user Authentication.dest\n| where first>relative_time(now(),\"-1d\")\n| sort 100 - first"
+          },
+          {
+            "label": "Dormant accounts that wake up",
+            "value": "| tstats summariesonly=false count from datamodel=Authentication where Authentication.action=\"success\" by Authentication.user _time span=1d\n| stats min(_time) as first max(_time) as last dc(_time) as days by Authentication.user\n| where days<=2\n| sort 50 - last"
+          },
+          {
+            "label": "Logon from many countries",
+            "value": "| tstats summariesonly=false count from datamodel=Authentication where Authentication.action=\"success\" by Authentication.user Authentication.src\n| iplocation Authentication.src\n| stats dc(Country) as countries values(Country) as list by Authentication.user\n| where countries>2\n| sort 50 - countries"
+          },
+          {
+            "label": "New members of admin groups",
+            "value": "| tstats summariesonly=false count from datamodel=Change where All_Changes.object=\"*admin*\" by All_Changes.user All_Changes.object All_Changes.action\n| sort 50 - count"
+          },
+          {
+            "label": "Accounts created then deleted",
+            "value": "| tstats summariesonly=false dc(All_Changes.action) as steps min(_time) as first max(_time) as last from datamodel=Change where All_Changes.object_category=\"user\" (All_Changes.action=\"created\" OR All_Changes.action=\"deleted\") by All_Changes.object\n| where steps=2 AND last-first<86400"
+          },
+          {
+            "label": "Logs turned off",
+            "value": "| tstats summariesonly=false count from datamodel=Change where (All_Changes.command=\"StopLogging\" OR All_Changes.command=\"DeleteTrail\" OR All_Changes.command=\"PutEventSelectors\") by All_Changes.user All_Changes.command All_Changes.dest"
+          },
+          {
+            "label": "Rare DNS domains",
+            "value": "| tstats summariesonly=false count dc(DNS.src) as hosts from datamodel=Network_Resolution.DNS by DNS.query\n| where hosts=1 AND count>50\n| sort 50 - count"
+          },
+          {
+            "label": "Very long DNS names",
+            "value": "| tstats summariesonly=false count from datamodel=Network_Resolution.DNS by DNS.query DNS.src\n| eval size=len('DNS.query')\n| where size>80\n| sort 50 - size"
+          },
+          {
+            "label": "Regular calls to one address",
+            "value": "| tstats summariesonly=false count from datamodel=Network_Traffic.All_Traffic by All_Traffic.src All_Traffic.dest _time span=1h\n| stats dc(_time) as hours avg(count) as mean stdev(count) as spread by All_Traffic.src All_Traffic.dest\n| where hours>20 AND spread<mean*0.1\n| sort 50 - hours"
+          },
+          {
+            "label": "Large uploads",
+            "value": "| tstats summariesonly=false sum(All_Traffic.bytes_out) as out sum(All_Traffic.bytes_in) as in from datamodel=Network_Traffic.All_Traffic by All_Traffic.src All_Traffic.dest\n| where out>100000000 AND out>5*in\n| sort 50 - out"
+          },
+          {
+            "label": "Remote desktop between workstations",
+            "value": "| tstats summariesonly=false count from datamodel=Network_Traffic.All_Traffic where All_Traffic.dest_port=3389 by All_Traffic.src All_Traffic.dest\n| sort 50 count"
+          },
+          {
+            "label": "Web shells",
+            "value": "| tstats summariesonly=false count dc(Web.src) as sources from datamodel=Web where Web.http_method=\"POST\" by Web.dest Web.uri_path\n| where sources=1 AND count>10\n| sort 50 - count"
+          },
+          {
+            "label": "Rare user agents",
+            "value": "| tstats summariesonly=false count dc(Web.src) as sources from datamodel=Web by Web.http_user_agent\n| where sources=1\n| sort 50 - count"
+          },
+          {
+            "label": "New mail forwarding",
+            "value": "| tstats summariesonly=false count from datamodel=Change where (All_Changes.command=\"New-InboxRule\" OR All_Changes.command=\"Set-Mailbox\") by All_Changes.user All_Changes.command All_Changes.object\n| sort 50 count"
+          },
+          {
+            "label": "Consent given to an application",
+            "value": "| tstats summariesonly=false count from datamodel=Change where All_Changes.command=\"Consent to application*\" by All_Changes.user All_Changes.object"
+          }
+        ]
+      }
+    },
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Time",
+      "options": {
+        "token": "t",
+        "defaultValue": "-24h@h",
+        "items": [
+          {
+            "label": "24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "7 days",
+            "value": "-7d@d"
+          },
+          {
+            "label": "30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "spl": {
+          "value": "| tstats summariesonly=false count dc(Processes.dest) as hosts from datamodel=Endpoint.Processes where Processes.process_name=\"powershell.exe\" by Processes.parent_process_name\n| sort 50 count"
+        },
+        "t": {
+          "value": "-24h@h"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1298,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 130,
+          "y": 14,
+          "w": 143,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 281,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 399,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 533,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 440
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 620,
+          "w": 1400,
+          "h": 150
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 784,
+          "w": 1400,
+          "h": 480
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_idea",
+      "in_time"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>
